@@ -24,5 +24,6 @@ export const BUNDLED_MAIN_DEPENDENCIES = new Set([
   'qrcode',
   // Cold Windows Defender scans each loose file on first read; ~1,250 files froze the window after paint.
   'electron-updater',
+  'vscode-jsonrpc',
   'posthog-node'
 ])
