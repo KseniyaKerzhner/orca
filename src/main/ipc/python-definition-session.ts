@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { spawnProcess } from '@orca/process-host'
 import { stat } from 'node:fs/promises'
 import { delimiter, isAbsolute, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -63,12 +63,13 @@ export async function findPyright(): Promise<PyrightCommand | undefined> {
 }
 
 export function startPyright(root: string, command: PyrightCommand, pythonPath?: string) {
-  const child = spawn(command.node, [command.entry, '--stdio'], {
+  const child = spawnProcess({
+    program: command.node,
+    args: [command.entry, '--stdio'],
     cwd: root,
-    env: command.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: '1' } : process.env,
-    windowsHide: true,
-    stdio: ['pipe', 'pipe', 'ignore']
+    env: command.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: '1' } : process.env
   })
+  child.stderr.resume()
   const connection = createMessageConnection(
     new StreamMessageReader(child.stdout),
     new StreamMessageWriter(child.stdin)
@@ -85,6 +86,7 @@ export function startPyright(root: string, command: PyrightCommand, pythonPath?:
   }
   child.once('error', stop)
   child.once('exit', stop)
+  child.stderr.once('error', stop)
   connection.onClose(stop)
   connection.onRequest('workspace/configuration', (params: { items: { section?: string }[] }) =>
     params.items.map(({ section }) => (section === 'python' && pythonPath ? { pythonPath } : {}))
