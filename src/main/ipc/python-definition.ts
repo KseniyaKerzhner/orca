@@ -10,7 +10,7 @@ import type {
   PythonDefinitionResult,
   PythonNavigationOperation
 } from '../../shared/editor/python-definition'
-import { resolveDesktopAuthorizedPath } from './filesystem/access/local-file-access-resolution'
+import { resolveAuthorizedPath } from './filesystem/access/filesystem-auth'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import { createSenderScopedRequestCancellations } from './renderer-requests/sender-scoped-request-cancellation'
 import {
@@ -119,7 +119,7 @@ async function resolveDefinition(
         definition: { filePath: libraryPath, relativePath: libraryPath, readOnly: true, ...range }
       }
     }
-    const filePath = await resolveDesktopAuthorizedPath(targetPath, store)
+    const filePath = await resolveAuthorizedPath(targetPath, store)
     const path = projectPythonPath(root, filePath)
     if (path && (await stat(filePath)).isFile()) {
       return {
@@ -194,15 +194,15 @@ export function registerPythonDefinitionHandlers(store: Store, ipc: IpcHandleReg
       const requestKey = `${args.worktreeId}:${operation}`
       const request = requests.begin(event, requestKey)
       try {
-        const root = await resolveDesktopAuthorizedPath(worktreePath, store)
-        const source = await resolveDesktopAuthorizedPath(args.source.filePath, store)
+        const root = await resolveAuthorizedPath(worktreePath, store)
+        const source = await resolveAuthorizedPath(args.source.filePath, store)
         if (!projectPythonPath(root, source) || event.sender.isDestroyed()) {
           return { status: 'failed' }
         }
         const documents = await Promise.all(
           args.openDocuments.map(async (document) => {
             try {
-              const filePath = await resolveDesktopAuthorizedPath(document.filePath, store)
+              const filePath = await resolveAuthorizedPath(document.filePath, store)
               return projectPythonPath(root, filePath) ? { filePath, text: document.text } : null
             } catch {
               return null
