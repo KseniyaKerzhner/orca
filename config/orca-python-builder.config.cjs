@@ -15,6 +15,7 @@ module.exports = {
   ...base,
   appId: 'com.kseniyakerzhner.orcapython',
   productName: 'Orca Python',
+  extraMetadata: { ...base.extraMetadata, name: 'orca-python', productName: 'Orca Python' },
   protocols: [],
   directories: { ...base.directories, output: 'dist/orca-python' },
   publish: null,
