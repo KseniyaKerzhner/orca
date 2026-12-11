@@ -1,5 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { win32 } from 'node:path'
+import { isOrcaPythonEdition, ORCA_PYTHON_NAME } from '../orca-python-edition'
 
 export type WindowsAppDataPathHost = {
   getPath(name: 'appData'): string
@@ -50,5 +51,6 @@ export function ensureWindowsAppDataPath(
     return
   }
   // Use Electron's own value while bypassing its unsafe provider.
-  host.setPath('userData', win32.join(appData, host.getName()))
+  const profileName = isOrcaPythonEdition() ? ORCA_PYTHON_NAME : host.getName()
+  host.setPath('userData', win32.join(appData, profileName))
 }

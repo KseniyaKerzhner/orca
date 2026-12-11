@@ -26,7 +26,9 @@ Orca Python устанавливается отдельно от Orca и исп�
 
 ```powershell
 pnpm install --frozen-lockfile
+pnpm -C mobile install --frozen-lockfile
 $env:ORCA_PYRIGHT_PACKAGE_DIR = 'C:\path\to\pyright\package'
+$env:ORCA_LOCAL_BUILD_VERSION = '1.4.304-python.1'
 pnpm run build:release
 pnpm run ensure:electron-runtime
 pnpm exec electron-builder --config config/orca-python-builder.config.cjs --win --x64 --publish never
