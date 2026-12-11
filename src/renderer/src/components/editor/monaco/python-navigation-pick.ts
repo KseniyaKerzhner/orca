@@ -31,10 +31,16 @@ export function showPythonNavigationPick(
   load: (query: string, cancelled: () => boolean) => Promise<PythonDefinition[]>,
   accept: (location: PythonDefinition) => void
 ): void {
-  const service = StandaloneServices.get(IQuickInputService) as {
-    createQuickPick(): NavigationPick
+  const service = StandaloneServices.get(IQuickInputService)
+  if (
+    typeof service !== 'object' ||
+    service === null ||
+    !('createQuickPick' in service) ||
+    typeof service.createQuickPick !== 'function'
+  ) {
+    return
   }
-  const quickPick = service.createQuickPick()
+  const quickPick: NavigationPick = service.createQuickPick()
   const presentation = {
     symbols: ['Python Symbols', 'Search for a Python symbol', 'No matching Python symbols'],
     usages: ['Python Usages', 'Filter usages', 'No usages found'],
