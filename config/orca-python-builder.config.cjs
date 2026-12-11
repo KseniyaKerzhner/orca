@@ -18,6 +18,7 @@ module.exports = {
   extraMetadata: { ...base.extraMetadata, name: 'orca-python', productName: 'Orca Python' },
   protocols: [],
   directories: { ...base.directories, output: 'dist/orca-python' },
+  files: [...base.files, '!dist{,/**/*}', '!{.ai,.orca-toolchain,debug.log}{,/**/*}'],
   publish: null,
   win: {
     ...base.win,
