@@ -1,3 +1,4 @@
+import { tryPythonNavigationAction } from '@/lib/editor/python-navigation-shortcuts'
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { tryFocusActiveBrowserAddressBar } from '@/components/browser-pane/assemble-chrome/address-bar/focus-active-browser-address-bar'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
@@ -180,7 +181,10 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
   }
 
   unsubs.push(
-    window.api.ui.onToggleLeftSidebar(() => {
+    window.api.ui.onToggleLeftSidebar((preferPythonDefinition) => {
+      if (preferPythonDefinition && tryPythonNavigationAction('definition')) {
+        return
+      }
       runBuiltInOrReplacement('sidebar.left.toggle', () => {
         if (!showWorkspaceListThen(useAppStore)) {
           useAppStore.getState().toggleSidebar()

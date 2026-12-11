@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { isOrcaPythonEdition } from '../../startup/orca-python-edition'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
 import { withUpdaterSpan } from '../../observability/instrumentation'
 import {
@@ -82,7 +83,7 @@ export abstract class UpdaterScheduling extends UpdaterCheckFailure {
     ) {
       return false
     }
-    if (!app.isPackaged) {
+    if (!app.isPackaged || isOrcaPythonEdition()) {
       this.sendStatus({ state: 'not-available' })
       return false
     }

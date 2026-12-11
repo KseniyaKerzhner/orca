@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { isOrcaPythonEdition } from '../../startup/orca-python-edition'
 import type { BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
 import type { AutomaticUpdateMode } from '../../../shared/updater/automatic-update-mode'
@@ -194,7 +195,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
       })
     }
 
-    if (!app.isPackaged) {
+    if (!app.isPackaged || isOrcaPythonEdition()) {
       return
     }
 

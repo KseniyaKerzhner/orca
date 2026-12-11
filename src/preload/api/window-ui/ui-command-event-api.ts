@@ -113,7 +113,7 @@ export type UiCommandEventApi = {
   onOpenSetupGuide: (callback: () => void) => () => void
   onOpenFeatureTour: (callback: () => void) => () => void
   onOpenCrashReport: (callback: () => void) => () => void
-  onToggleLeftSidebar: (callback: () => void) => () => void
+  onToggleLeftSidebar: (callback: (preferPythonDefinition?: boolean) => void) => () => void
   /** `preferBrowserAddressBar` is set when the shortcut also matches `browser.focusAddressBar`. */
   onToggleRightSidebar: (
     callback: (options?: { preferBrowserAddressBar?: boolean }) => void

@@ -125,7 +125,14 @@ export function installMainWindowShortcutRouting(args: {
         options.keybindings
       )
     sendResolvedWindowShortcutAction(mainWindow, action, opts?.onBeforeReload, {
-      preferBrowserAddressBar
+      preferBrowserAddressBar,
+      preferPythonDefinition:
+        process.platform === 'win32' &&
+        options.input.control === true &&
+        options.input.code === 'KeyB' &&
+        !options.input.shift &&
+        !options.input.alt &&
+        !options.input.meta
     })
     return true
   }
@@ -135,7 +142,15 @@ export function installMainWindowShortcutRouting(args: {
       return
     }
 
-    if (input.type === 'keyDown' && !app.isPackaged && input.code === 'F12') {
+    if (
+      input.type === 'keyDown' &&
+      !app.isPackaged &&
+      input.code === 'F12' &&
+      !input.control &&
+      !input.alt &&
+      !input.shift &&
+      !input.meta
+    ) {
       event.preventDefault()
       if (mainWindow.webContents.isDevToolsOpened()) {
         mainWindow.webContents.closeDevTools()
