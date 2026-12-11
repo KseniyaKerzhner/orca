@@ -264,6 +264,9 @@ importers:
       tweetnacl:
         specifier: ^1.0.3
         version: 1.0.3
+      vscode-jsonrpc:
+        specifier: 8.2.1
+        version: 8.2.1
       ws:
         specifier: ^8.23.1
         version: 8.23.1(patch_hash=9393e04dd9a90b01eb7aa35fcd5b1431b5038ce999fbbd82651136193ba51f14)
@@ -7778,6 +7781,10 @@ packages:
       jsdom:
         optional: true
 
+  vscode-jsonrpc@8.2.1:
+    resolution: {integrity: sha512-kdjOSJ2lLIn7r1rtrMbbNCHjyMPfRnowdKjBQ+mGq6NAW5QY2bEZC/khaC5OR8svbbjvLEaIXkOq45e2X9BIbQ==}
+    engines: {node: '>=14.0.0'}
+
   vscode-oniguruma@2.0.1:
     resolution: {integrity: sha512-poJU8iHIWnC3vgphJnrLZyI3YdqRlR27xzqDmpPXYzA93R4Gk8z7T6oqDzDoHjoikA2aS82crdXFkjELCdJsjQ==}
 
@@ -14738,6 +14745,8 @@ snapshots:
       - '@types/msw'
       - '@types/picomatch'
       - msw
+
+  vscode-jsonrpc@8.2.1: {}
 
   vscode-oniguruma@2.0.1: {}
 

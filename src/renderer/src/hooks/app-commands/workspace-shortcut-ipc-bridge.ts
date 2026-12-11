@@ -1,3 +1,4 @@
+import { navigateHistory } from '@/lib/editor/python-definition-history'
 import { TOGGLE_QUICK_COMMANDS_MENU_EVENT } from '@/lib/terminal/quick-commands/quick-commands-menu-events'
 import { TOGGLE_WORKSPACE_BOARD_EVENT } from '@/components/sidebar/workspace-board/surface/useWorkspaceBoardPanel'
 import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
@@ -125,9 +126,9 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
         return
       }
       if (direction === 'back') {
-        runBuiltInOrReplacement('worktree.history.back', () => store.goBackWorktree())
+        runBuiltInOrReplacement('worktree.history.back', () => navigateHistory('back', true))
       } else {
-        runBuiltInOrReplacement('worktree.history.forward', () => store.goForwardWorktree())
+        runBuiltInOrReplacement('worktree.history.forward', () => navigateHistory('forward', true))
       }
     })
   )

@@ -51,10 +51,15 @@ fn main() {
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
+    let exe_name = if app_directory.join("OrcaPython.exe").is_file() {
+        "OrcaPython.exe"
+    } else {
+        "Orca.exe"
+    };
+    let electron_path = app_directory.join(exe_name);
     if !electron_path.is_file() {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate {exe_name} next to \"{}\"",
             resources_directory.display()
         ));
     }

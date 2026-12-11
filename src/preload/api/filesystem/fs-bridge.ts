@@ -35,7 +35,12 @@ import type {
 } from '../../../shared/file-content/local-log-tail-types'
 import type { PreloadApi } from '../../api-types'
 
+import type { PythonDefinitionRequest } from '../../../shared/editor/python-definition'
 export const fsApi = {
+  locatePythonDefinition: (args: PythonDefinitionRequest) =>
+    ipcRenderer.invoke('pythonDefinition:locate', args),
+  releasePythonDefinition: (worktreeId: string) =>
+    ipcRenderer.invoke('pythonDefinition:release', worktreeId),
   getPathForFile: (file: File): string => webUtils.getPathForFile(file),
   prepareDroppedPaths: (args: PrepareDroppedPathsRequest): Promise<PreparedDroppedPaths> =>
     ipcRenderer.invoke('fs:prepareDroppedPaths', args),

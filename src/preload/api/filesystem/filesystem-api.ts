@@ -50,12 +50,18 @@ import type {
   PreparedDroppedPaths
 } from '../../../shared/file-import/native-file-drop-preparation'
 
+import type {
+  PythonDefinitionRequest,
+  PythonDefinitionResult
+} from '../../../shared/editor/python-definition'
 export type ExportApi = {
   htmlToPdf: (args: { html: string; title: string }) => Promise<PdfExportResult>
 }
 
 export type FilesystemApi = {
   fs: {
+    locatePythonDefinition?: (args: PythonDefinitionRequest) => Promise<PythonDefinitionResult>
+    releasePythonDefinition?: (worktreeId: string) => Promise<void>
     getPathForFile?: (file: File) => string
     prepareDroppedPaths: (args: PrepareDroppedPathsRequest) => Promise<PreparedDroppedPaths>
     readFileChunk: (args: {

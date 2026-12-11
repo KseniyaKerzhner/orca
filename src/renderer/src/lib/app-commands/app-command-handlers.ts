@@ -1,3 +1,4 @@
+import { navigateHistory } from '@/lib/editor/python-definition-history'
 import * as rightSidebarVisibility from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { isFloatingWorkspacePanelFocused } from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
@@ -138,7 +139,7 @@ export function createAppCommandHandlers(
         if (creationLayoutActive || !canNavigateWorktreeHistory({ activeView, activeModal })) {
           return false
         }
-        return claim('worktree.history.back', () => useAppStore.getState().goBackWorktree())
+        return claim('worktree.history.back', () => navigateHistory('back', !!input))
       }
     ],
     [
@@ -148,7 +149,7 @@ export function createAppCommandHandlers(
         if (creationLayoutActive || !canNavigateWorktreeHistory({ activeView, activeModal })) {
           return false
         }
-        return claim('worktree.history.forward', () => useAppStore.getState().goForwardWorktree())
+        return claim('worktree.history.forward', () => navigateHistory('forward', !!input))
       }
     ],
     [

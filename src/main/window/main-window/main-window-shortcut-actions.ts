@@ -6,7 +6,7 @@ export function sendResolvedWindowShortcutAction(
   mainWindow: BrowserWindow,
   action: WindowShortcutAction,
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void,
-  options?: { preferBrowserAddressBar?: boolean }
+  options?: { preferBrowserAddressBar?: boolean; preferPythonDefinition?: boolean }
 ): void {
   switch (action.type) {
     // The renderer's DictationController re-checks enabled and ignores hold mode, so this path needs no voice guards.
@@ -25,7 +25,11 @@ export function sendResolvedWindowShortcutAction(
       )
       return
     case 'toggleLeftSidebar':
-      mainWindow.webContents.send('ui:toggleLeftSidebar')
+      if (options?.preferPythonDefinition) {
+        mainWindow.webContents.send('ui:toggleLeftSidebar', true)
+      } else {
+        mainWindow.webContents.send('ui:toggleLeftSidebar')
+      }
       return
     case 'toggleRightSidebar':
       if (options?.preferBrowserAddressBar) {
